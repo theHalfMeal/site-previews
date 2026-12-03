@@ -149,6 +149,33 @@ form input:focus, form select:focus, form textarea:focus { outline: 2px solid va
 footer { border-top: 1px solid var(--line); padding-block: 2rem 5rem; color: var(--muted); font-size: .82rem; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
 @media (max-width: 560px) { .hsm { display: none; } .logo { font-size: 1rem; } }
+.scene-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kb 14s ease-out both, rwfade .9s ease both; }
+@keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } } @keyframes rwfade { from { opacity: 0; } }
+</style>
+
+<style id="rw-css">
+.rw { padding-block: clamp(3rem, 7vw, 5rem); }
+.rw-wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.rw-eb { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.rw h2 { font-family: var(--display, inherit); font-weight: 800; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.02; letter-spacing: -.03em; margin: .55rem 0 .7rem; }
+.rw p.rw-sub { opacity: .72; max-width: 38rem; }
+.rw-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(130px, 17vw, 210px); gap: 10px; margin-top: 1.8rem; }
+.rw-grid button:first-child { grid-row: span 2; }
+@media (max-width: 700px) { .rw-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; } .rw-grid button:first-child { grid-column: span 2; grid-row: span 2; } }
+.rw-grid button { position: relative; border: 0; padding: 0; cursor: zoom-in; border-radius: 16px; overflow: hidden; background: rgba(127,127,127,.15);
+  clip-path: inset(12% 12% 12% 12% round 16px); opacity: 0; transform: translateY(24px) scale(.96);
+  transition: clip-path 1s cubic-bezier(.2,.9,.25,1), opacity .5s ease, transform 1.1s cubic-bezier(.2,1.4,.35,1); transition-delay: var(--d, 0s); }
+.rw.in .rw-grid button { clip-path: inset(0 0 0 0 round 16px); opacity: 1; transform: none; }
+.rw-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s cubic-bezier(.2,1.2,.35,1); }
+.rw-grid button:hover img { transform: scale(1.07); }
+.rw-grid button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.rw-note { font-size: .8rem; opacity: .6; margin-top: .9rem; }
+.rw-lb { position: fixed; inset: 0; z-index: 99; background: rgba(8,9,10,.88); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.rw-lb.on { opacity: 1; pointer-events: auto; }
+.rw-lb img { max-width: min(1100px, 100%); max-height: 86vh; border-radius: 14px; transform: scale(.88); transition: transform .7s cubic-bezier(.2,1.4,.35,1); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+.rw-lb.on img { transform: none; }
+.rw-lb button { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.4rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .rw-grid button, .rw-grid img, .rw-lb img { transition: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; } }
 </style>
 </head>
 <body>
@@ -170,15 +197,15 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem 5rem; color: var
       <div class="ctas fade" style="--d:.6s"><a class="btn mag" href="#estimate">Get an instant estimate <span aria-hidden="true">→</span></a><a class="btn ghost mag" href="tel:+18504175828">Call (850) 417-5828</a></div>
       <div class="trust fade" style="--d:.75s"><span><b>★ 5.0</b> on Google · 447 reviews</span><span>Licensed &amp; insured</span><span>Family owned</span></div>
     </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice"><circle class="sun" cx="400" cy="80" r="40" fill="#f6c46b"/><rect y="320" width="500" height="80" fill="#9cba7f"/>
-<path class="trunk" d="M250 330 C 250 280, 246 240, 250 190 M250 250 C 230 230, 215 215, 200 195 M250 230 C 270 210, 290 200, 305 185" fill="none" stroke="#7a5230" stroke-width="18" stroke-linecap="round"/>
-<g fill="#3f8f55"><circle class="leaf" style="--i:0" cx="250" cy="150" r="58"/><circle class="leaf" style="--i:1" cx="195" cy="180" r="44"/><circle class="leaf" style="--i:2" cx="305" cy="175" r="46"/><circle class="leaf" style="--i:3" cx="220" cy="120" r="40"/><circle class="leaf" style="--i:4" cx="285" cy="118" r="42"/><circle class="leaf" style="--i:5" cx="250" cy="95" r="38"/><circle class="leaf" style="--i:6" cx="170" cy="150" r="32"/><circle class="leaf" style="--i:7" cx="330" cy="145" r="34"/></g><path class="fall" d="M300 170 q8 -8 16 0 q-8 8 -16 0" fill="#e0a43a"/></svg>
+    <div class="scene" aria-hidden="true"><img class="scene-photo" src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S4WqM8LsmYNmeU3AmCE4wORhXCiKy6sLqIOYIMMfOLC0w4BIc90YVBrYpNY1tUycE-IFkPraAyapdF29ByFk2iWxEbYufyn3bkqnqZnLSSp5hJbS3LA48HOLokhk2mhj3ZFZuSf-pDLB5U=w1400-h1120-k-no" alt="" referrerpolicy="no-referrer">
       <div class="badge"><b>★ 5.0</b><small>447 Google reviews</small></div>
     </div>
   </div>
 
-  <section id="estimate" style="background:var(--paper)">
+  
+<section class="rw" id="rw" aria-label="Real work"><div class="rw-wrap"><div class="rw-eb">From your Google listing</div><h2>Real work from EscaRosa Tree Service.</h2><p class="rw-sub">These photos are already on your Google listing. On the live site we’d show off your best recent jobs right here.</p><div class="rw-grid"><button type="button" style="--d:0.00s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S4WqM8LsmYNmeU3AmCE4wORhXCiKy6sLqIOYIMMfOLC0w4BIc90YVBrYpNY1tUycE-IFkPraAyapdF29ByFk2iWxEbYufyn3bkqnqZnLSSp5hJbS3LA48HOLokhk2mhj3ZFZuSf-pDLB5U=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9S4WqM8LsmYNmeU3AmCE4wORhXCiKy6sLqIOYIMMfOLC0w4BIc90YVBrYpNY1tUycE-IFkPraAyapdF29ByFk2iWxEbYufyn3bkqnqZnLSSp5hJbS3LA48HOLokhk2mhj3ZFZuSf-pDLB5U=w900-h700-k-no" alt="Work by EscaRosa Tree Service" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.07s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SoCxGk3LFE3axmwwmcVt8laRdR8NFq9ZcDOljtQHHaD18t5oyCCiQrlu9xE5f2qG9fZikBCPcZGpuO14-4xiNyPJVHNGq8v_vqDUVRoMCKXoIsutPzPsX7X5-XgpldsC42y5muiNc1Rb4q=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SoCxGk3LFE3axmwwmcVt8laRdR8NFq9ZcDOljtQHHaD18t5oyCCiQrlu9xE5f2qG9fZikBCPcZGpuO14-4xiNyPJVHNGq8v_vqDUVRoMCKXoIsutPzPsX7X5-XgpldsC42y5muiNc1Rb4q=w900-h700-k-no" alt="Work by EscaRosa Tree Service" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.14s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6x4LDunIzfp6mAKRkunCg6XWQIXMfa-JYJSzrpsaLYT2sghnGVHxky5DETCq4cf7otcgnPqFnFDHf9M_QT0tA9NlT49GZn6qI4CLDEScSTHEtt_ZjWgqkI5wow3I2I1eigUrZlnV4nw_s=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6x4LDunIzfp6mAKRkunCg6XWQIXMfa-JYJSzrpsaLYT2sghnGVHxky5DETCq4cf7otcgnPqFnFDHf9M_QT0tA9NlT49GZn6qI4CLDEScSTHEtt_ZjWgqkI5wow3I2I1eigUrZlnV4nw_s=w900-h700-k-no" alt="Work by EscaRosa Tree Service" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.21s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SrCa4Putta9YICICt0KChabLoLn2gw8tK7sxWPocjN1B3b9QohxtYym_3jcfiz3HKyaglpvi4QAhRnz4Dv3KlVOIVyO8rCbbJdz0vmu8tYn4dsqwnN53IK4u_Q7hCKEbqQJtfKKTzA1OxC=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SrCa4Putta9YICICt0KChabLoLn2gw8tK7sxWPocjN1B3b9QohxtYym_3jcfiz3HKyaglpvi4QAhRnz4Dv3KlVOIVyO8rCbbJdz0vmu8tYn4dsqwnN53IK4u_Q7hCKEbqQJtfKKTzA1OxC=w900-h700-k-no" alt="Work by EscaRosa Tree Service" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.28s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T88XeWXqJhKby3f8z4XlB9PQX8Y_VMPRvB1gTL7ZTN4-K9SY18JMOHvKGMM7eXsHjG6e2Kp1mHFzDU7J9tJwZp854gUVAzP6andioOCcnXFf5xmop-v0Es7DMB_hAGv_KaGiETaBWS2pcp=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T88XeWXqJhKby3f8z4XlB9PQX8Y_VMPRvB1gTL7ZTN4-K9SY18JMOHvKGMM7eXsHjG6e2Kp1mHFzDU7J9tJwZp854gUVAzP6andioOCcnXFf5xmop-v0Es7DMB_hAGv_KaGiETaBWS2pcp=w900-h700-k-no" alt="Work by EscaRosa Tree Service" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button></div><p class="rw-note">Tap any photo to see it larger.</p></div></section>
+<div class="rw-lb" id="rwLb" role="dialog" aria-label="Photo"><img alt=""><button type="button" aria-label="Close">×</button></div>
+<section id="estimate" style="background:var(--paper)">
     <div class="wrap">
       <div class="eyebrow">Instant estimate</div>
       <h2 class="h2" style="margin-top:.6rem">Price your tree job. <span>In 20 seconds.</span></h2>
@@ -187,10 +214,10 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem 5rem; color: var
 <div class="field"><span class="lb">Tree size</span><div class="chips" data-key="size"><button type="button" class="chip" data-v="small" aria-pressed="false">Small (under 30 ft)</button><button type="button" class="chip" data-v="medium" aria-pressed="true">Medium (30–60 ft)</button><button type="button" class="chip" data-v="large" aria-pressed="false">Large (60 ft +)</button></div></div>
 <div class="field"><span class="lb">Add-ons</span><div class="chips" data-key="extra" data-multi="1"><button type="button" class="chip" data-v="stump" aria-pressed="true">Stump grinding</button><button type="button" class="chip" data-v="storm" aria-pressed="false">Storm / emergency</button></div></div></div>
         <div class="result">
-          <small>Your estimated price</small>
+          <small>Example price range · we’ll set this to your prices</small>
           <div class="price" id="price">$0</div>
           <ul id="incl"><li>Fully cleaned up and hauled away</li><li>Your lawn and house protected</li><li>Free on-site quote</li></ul>
-          <p class="note">Sample prices for this preview. The owner sets the real ones, and every job gets a free on-site quote.</p>
+          <p class="note">Example prices only. Before launch we set this calculator to your real prices, so customers see numbers you’re happy with.</p>
           <a class="btn" href="#contact">Book a free on-site quote <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -294,5 +321,12 @@ const cb = document.getElementById('callbar'); addEventListener('scroll', () => 
 const qf = document.getElementById('qf'), st = document.getElementById('st');
 qf.addEventListener('submit', (e) => { e.preventDefault(); const miss = [...qf.querySelectorAll('[required]')].filter((i) => !i.value.trim()); if (miss.length) { st.textContent = 'Add your name and phone so we can call you back.'; miss[0].focus(); return; } st.textContent = ''; qf.classList.add('sent'); });
 </script>
+
+<script id="rw-js">(() => { const s = document.getElementById('rw'); if (!s) return;
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { s.classList.add('in'); o.disconnect(); } }, { threshold: .15 }).observe(s);
+  const lb = document.getElementById('rwLb'), im = lb.querySelector('img');
+  s.querySelectorAll('.rw-grid button').forEach((b) => b.addEventListener('click', () => { im.src = b.dataset.full; im.alt = b.querySelector('img').alt; lb.classList.add('on'); lb.querySelector('button').focus(); }));
+  const close = () => lb.classList.remove('on'); lb.addEventListener('click', (e) => { if (e.target !== im) close(); }); addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();</script>
 </body>
 </html>

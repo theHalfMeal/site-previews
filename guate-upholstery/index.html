@@ -223,6 +223,33 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--mu
 @media (prefers-reduced-motion: reduce) { .btn, .sw, .sw::after, .knob, .copy, .svc, .fab, .hint { transition: opacity .2s; } .compare.swapped .after { animation: none; } }
 .info dd a, .quote + p a { color: inherit; }
 </style>
+
+
+
+<style id="rw-css">
+.rw { padding-block: clamp(3rem, 7vw, 5rem); }
+.rw-wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.rw-eb { font-size: .76rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.rw h2 { font-family: var(--display, inherit); font-weight: 800; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.02; letter-spacing: -.03em; margin: .55rem 0 .7rem; }
+.rw p.rw-sub { opacity: .72; max-width: 38rem; }
+.rw-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(130px, 17vw, 210px); gap: 10px; margin-top: 1.8rem; }
+.rw-grid button:first-child { grid-row: span 2; }
+@media (max-width: 700px) { .rw-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; } .rw-grid button:first-child { grid-column: span 2; grid-row: span 2; } }
+.rw-grid button { position: relative; border: 0; padding: 0; cursor: zoom-in; border-radius: 16px; overflow: hidden; background: rgba(127,127,127,.15);
+  clip-path: inset(12% 12% 12% 12% round 16px); opacity: 0; transform: translateY(24px) scale(.96);
+  transition: clip-path 1s cubic-bezier(.2,.9,.25,1), opacity .5s ease, transform 1.1s cubic-bezier(.2,1.4,.35,1); transition-delay: var(--d, 0s); }
+.rw.in .rw-grid button { clip-path: inset(0 0 0 0 round 16px); opacity: 1; transform: none; }
+.rw-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s cubic-bezier(.2,1.2,.35,1); }
+.rw-grid button:hover img { transform: scale(1.07); }
+.rw-grid button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.rw-note { font-size: .8rem; opacity: .6; margin-top: .9rem; }
+.rw-lb { position: fixed; inset: 0; z-index: 99; background: rgba(8,9,10,.88); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.rw-lb.on { opacity: 1; pointer-events: auto; }
+.rw-lb img { max-width: min(1100px, 100%); max-height: 86vh; border-radius: 14px; transform: scale(.88); transition: transform .7s cubic-bezier(.2,1.4,.35,1); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+.rw-lb.on img { transform: none; }
+.rw-lb button { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.4rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .rw-grid button, .rw-grid img, .rw-lb img { transition: none !important; clip-path: none !important; opacity: 1 !important; transform: none !important; } }
+</style>
 </head>
 <body>
 <div class="sample"><b>Website preview made for Guate Upholstery.</b> This is not your official site yet. Sample prices and wording are placeholders, ready to go live on guateupholstery.com. <a href="report/" style="color:inherit;font-weight:700;text-decoration:underline;white-space:nowrap">See your free Google report →</a></div>
@@ -305,7 +332,12 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--mu
     </div>
   </div>
 
-  <section id="services">
+  
+
+
+<section class="rw" id="rw" aria-label="Real work"><div class="rw-wrap"><div class="rw-eb">From your Google listing</div><h2>Real work from Guate Upholstery.</h2><p class="rw-sub">These photos are already on your Google listing. On the live site we’d show off your best recent jobs right here.</p><div class="rw-grid"><button type="button" style="--d:0.00s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TbHeu3mnWPRWYRgPbbiIDbhkHbqFCnwDh5zKFVNfubzsctTmPAfOJt0hzOybK-16l8w9JDDdTpD0i9Y-yKIH-nEUtjipew7q_OTa-JrKTMjcxIOG3c_ZPShBh__4iiy0HrAueK=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TbHeu3mnWPRWYRgPbbiIDbhkHbqFCnwDh5zKFVNfubzsctTmPAfOJt0hzOybK-16l8w9JDDdTpD0i9Y-yKIH-nEUtjipew7q_OTa-JrKTMjcxIOG3c_ZPShBh__4iiy0HrAueK=w900-h700-k-no" alt="Work by Guate Upholstery" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.07s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QqcQBZikiRdPcHqwDd_4oKcVB9onBqvoQJQ4WXWz5BLZQMKHFyXiB611jNy8txZY8GYb3ZZByY6R8Pq0386VFzqx6HC0BSRdS0kwInH8F-ILXR1fjz109oV428XRXcWAw8kex0=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QqcQBZikiRdPcHqwDd_4oKcVB9onBqvoQJQ4WXWz5BLZQMKHFyXiB611jNy8txZY8GYb3ZZByY6R8Pq0386VFzqx6HC0BSRdS0kwInH8F-ILXR1fjz109oV428XRXcWAw8kex0=w900-h700-k-no" alt="Work by Guate Upholstery" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.14s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RsAIXJhs9t4qrFoElNSCO7EQog3xhEbP1lJ7CkR2bw1F8yqnjQ-p0bHDoIe1O2CuMNPaEZhKvpdBVO27SsedJa-kc5QKKFCVDoEBRHyyJtfkG5t60Sslu2GhHShU_9ldNSR7P4Shk9ajE3=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RsAIXJhs9t4qrFoElNSCO7EQog3xhEbP1lJ7CkR2bw1F8yqnjQ-p0bHDoIe1O2CuMNPaEZhKvpdBVO27SsedJa-kc5QKKFCVDoEBRHyyJtfkG5t60Sslu2GhHShU_9ldNSR7P4Shk9ajE3=w900-h700-k-no" alt="Work by Guate Upholstery" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.21s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TN6p7McpnFxsFVgyYUeMwcPoZMqAefo7BzPVI9WR-W6YcM_INjeTvUgiP1JPp-VkDKskVcO0zy4NN6Qd-OjbA2d0GHl-KKGEi5f3vSn6sB2_9f8QGTbSCf4oYqlNyLirpaPOXiTw=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TN6p7McpnFxsFVgyYUeMwcPoZMqAefo7BzPVI9WR-W6YcM_INjeTvUgiP1JPp-VkDKskVcO0zy4NN6Qd-OjbA2d0GHl-KKGEi5f3vSn6sB2_9f8QGTbSCf4oYqlNyLirpaPOXiTw=w900-h700-k-no" alt="Work by Guate Upholstery" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button><button type="button" style="--d:0.28s" data-full="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV6-vOdI-_I9Lk_Zt7Lny9ugDTgInHcUvGmhLxzAL_lTBMduTbFT6n7sESc2A4iJrEpE5yF_-gLp1ZtQHSCCUlp0qakyfIYqis-9xl7GdCnUW4d8aGkIt1Xo3FvazHXmiWESb0=w1600-h1200-k-no"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SV6-vOdI-_I9Lk_Zt7Lny9ugDTgInHcUvGmhLxzAL_lTBMduTbFT6n7sESc2A4iJrEpE5yF_-gLp1ZtQHSCCUlp0qakyfIYqis-9xl7GdCnUW4d8aGkIt1Xo3FvazHXmiWESb0=w900-h700-k-no" alt="Work by Guate Upholstery" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('button').remove()"></button></div><p class="rw-note">Tap any photo to see it larger.</p></div></section>
+<div class="rw-lb" id="rwLb" role="dialog" aria-label="Photo"><img alt=""><button type="button" aria-label="Close">×</button></div>
+<section id="services">
     <div class="wrap">
       <div class="reveal section-head">
         <div class="eyebrow">Services</div>
@@ -622,5 +654,14 @@ form.addEventListener('submit', (e) => {
   status.textContent = 'In the live site this request goes straight to guateupholstery@yahoo.com. This preview doesn’t send anything.';
 });
 </script>
+
+
+
+<script id="rw-js">(() => { const s = document.getElementById('rw'); if (!s) return;
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { s.classList.add('in'); o.disconnect(); } }, { threshold: .15 }).observe(s);
+  const lb = document.getElementById('rwLb'), im = lb.querySelector('img');
+  s.querySelectorAll('.rw-grid button').forEach((b) => b.addEventListener('click', () => { im.src = b.dataset.full; im.alt = b.querySelector('img').alt; lb.classList.add('on'); lb.querySelector('button').focus(); }));
+  const close = () => lb.classList.remove('on'); lb.addEventListener('click', (e) => { if (e.target !== im) close(); }); addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();</script>
 </body>
 </html>
